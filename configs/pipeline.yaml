@@ -1,0 +1,46 @@
+
+schedule:
+  timezone: Asia/Ho_Chi_Minh
+  realtime_window: "09:00-16:00"
+  eod_time: "16:15"
+
+ingestion:
+  bars_interval: "1m"
+  sources:
+    market: ["hose", "hnx", "upcom"]
+    news: ["cafef", "vneconomy", "ndh"]
+    chat: ["telegram", "zalo", "discord"]
+
+features:
+  prefilter:
+    rsi_threshold: 50
+    volume_z: 2.0
+    vwap_dev_sigma: 2.0
+  windows:
+    r1m: 1
+    r5m: 5
+    r20d: 20
+
+analytics:
+  change_point:
+    method: "CUSUM"
+    cusum_k: 0.5
+  graph:
+    k: 8
+    min_corr: 0.2
+  community: "louvain"
+
+scoring:
+  weights:
+    tech: 0.35
+    flow: 0.35
+    sentiment: 0.20
+    anomaly: 0.10
+  fdr_alpha: 0.1
+
+tickets:
+  risk:
+    max_cap_per_trade: 0.02
+    target_vol: 0.20
+    atr_k_sl: 1.2
+    atr_k_tp: 2.0
